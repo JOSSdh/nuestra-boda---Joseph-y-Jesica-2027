@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -193,29 +194,17 @@ h1,h2,h3 {
   animation:softAppear 1.4s ease both;
 }
 
-/* RAMOS REALES EN LAS ESQUINAS */
-.cover-card::before,
-.cover-card::after {
-  content:"";
+/* RAMO FLORAL: SOLO ESQUINA SUPERIOR DERECHA */
+.bouquet-corner {
   position:absolute;
-  width:190px;
-  height:190px;
-  background-image:url('imágenes/ramo-boda.png');
-  background-repeat:no-repeat;
-  background-size:contain;
+  top:5px;
+  right:5px;
+  width:175px;
+  height:175px;
+  object-fit:contain;
   pointer-events:none;
   z-index:5;
 }
-.cover-card::before {
-  top:0;
-  right:0;
-}
-.cover-card::after {
-  bottom:0;
-  left:0;
-  transform:rotate(180deg);
-}
-.cover-card .flower { display:none; }
 
 .cover .eyebrow {
   color:#a88950;
@@ -609,11 +598,14 @@ footer {
   .family-grid { grid-template-columns:1fr; }
   .cover-card { min-height:90vh; padding:45px 18px; }
   .rsvp-card { padding:28px 18px; }
-  .cover-card::before,
-  .cover-card::after {
-    width:125px;
-    height:125px;
+
+  .bouquet-corner {
+    width:145px;
+    height:145px;
+    top:5px;
+    right:5px;
   }
+
   .entry-names { font-size:clamp(60px,13vw,78px); }
   .envelope { height:190px; }
 }
@@ -637,6 +629,14 @@ footer {
 <!-- ENTRADA -->
 <div class="cover" id="cover">
   <div class="cover-card">
+
+    <!-- ÚNICO RAMO FLORAL EN LA ESQUINA SUPERIOR DERECHA -->
+    <img
+      class="bouquet-corner"
+      src="imágenes/a_decorative_floral_corner_arrangement_on_a_transp(1).png"
+      alt=""
+      aria-hidden="true"
+    >
 
     <div class="gold-line"></div>
 
