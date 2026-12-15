@@ -136,6 +136,68 @@ h1,h2,h3 {
   50% { transform: translateY(-4px); filter: brightness(1.2); }
 }
 
+/* CORAZONES DORADOS FLOTANTES */
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -40px;
+  color: #c5a15b;
+  text-shadow: 0 0 8px #e5d5b1;
+  opacity: 0;
+  animation: floatingHeart 9s ease-in infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+  left: 8%;
+  font-size: 19px;
+  animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+  left: 25%;
+  font-size: 14px;
+  animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(3) {
+  left: 48%;
+  font-size: 22px;
+  animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+  left: 70%;
+  font-size: 16px;
+  animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(5) {
+  left: 88%;
+  font-size: 20px;
+  animation-delay: 3s;
+}
+
+@keyframes floatingHeart {
+  0% {
+    transform: translateY(0) scale(.7) rotate(-15deg);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  75% { opacity: .65; }
+  100% {
+    transform: translateY(-110vh) scale(1.2) rotate(15deg);
+    opacity: 0;
+  }
+}
+
 /* ANIMACIONES DE APARICIÓN */
 
 .reveal {
@@ -762,6 +824,16 @@ footer {
 </head>
 
 <body>
+
+<!-- CORAZONES DORADOS FLOTANTES -->
+
+<div class="floating-hearts">
+  <span>♥</span>
+  <span>♥</span>
+  <span>♥</span>
+  <span>♥</span>
+  <span>♥</span>
+</div>
 
 <!-- ENTRADA -->
 
