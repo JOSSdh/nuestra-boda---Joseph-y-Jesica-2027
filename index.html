@@ -26,9 +26,14 @@ body {
   color: var(--dark);
   font-family: 'Montserrat', sans-serif;
   text-align: center;
+  overflow-x: hidden;
 }
 
-section { padding: 75px 20px; }
+section {
+  padding: 75px 20px;
+  position: relative;
+  overflow: hidden;
+}
 
 h1,h2,h3 {
   font-family: 'Playfair Display',serif;
@@ -54,6 +59,106 @@ h1,h2,h3 {
   margin: 22px auto;
 }
 
+/* FLORES DECORATIVAS */
+
+.flower {
+  position: absolute;
+  color: #c5a66d;
+  opacity: .55;
+  pointer-events: none;
+  z-index: 1;
+  animation: flowerFloat 5s ease-in-out infinite;
+}
+
+.flower.one {
+  top: 18px;
+  left: 15px;
+  font-size: 36px;
+}
+
+.flower.two {
+  bottom: 18px;
+  right: 18px;
+  font-size: 30px;
+  animation-delay: 1.5s;
+}
+
+.flower.three {
+  top: 25px;
+  right: 20px;
+  font-size: 22px;
+  animation-delay: 2s;
+}
+
+@keyframes flowerFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(12deg); }
+}
+
+/* ANILLOS */
+
+.rings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 15px auto;
+  height: 65px;
+}
+
+.ring {
+  width: 43px;
+  height: 43px;
+  border: 5px solid #c5a66d;
+  border-radius: 50%;
+  box-shadow: inset 0 0 5px #e5d5b1, 0 2px 7px #b6975833;
+  position: relative;
+  animation: ringGlow 3s ease-in-out infinite;
+}
+
+.ring + .ring {
+  margin-left: -9px;
+  border-color: #e1cfaa;
+  animation-delay: 1.2s;
+}
+
+.ring::after {
+  content: "✦";
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  color: #b69758;
+  font-size: 13px;
+}
+
+@keyframes ringGlow {
+  0%,100% { transform: translateY(0); filter: brightness(1); }
+  50% { transform: translateY(-4px); filter: brightness(1.2); }
+}
+
+/* ANIMACIONES DE APARICIÓN */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes softAppear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%,100% { text-shadow: 0 0 3px #e5d5b1; }
+  50% { text-shadow: 0 0 15px #d6bd88; }
+}
+
 /* ENTRADA */
 
 .cover {
@@ -64,6 +169,29 @@ h1,h2,h3 {
   justify-content: center;
   background: linear-gradient(145deg,#f7f3e9,#ffffff,#eee5d3);
   color: #80683f;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before,
+.cover::after {
+  content: "❀";
+  position: absolute;
+  color: #c8ae7c;
+  opacity: .25;
+  font-size: 110px;
+  animation: flowerFloat 7s ease-in-out infinite;
+}
+
+.cover::before {
+  top: 4%;
+  left: -15px;
+}
+
+.cover::after {
+  bottom: 3%;
+  right: -15px;
+  animation-delay: 2s;
 }
 
 .cover-card {
@@ -79,6 +207,9 @@ h1,h2,h3 {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  position: relative;
+  z-index: 2;
+  animation: softAppear 1.4s ease both;
 }
 
 .cover .eyebrow {
@@ -94,6 +225,7 @@ h1,h2,h3 {
   font-size: clamp(65px,14vw,90px);
   line-height: .9;
   margin: 25px 0;
+  animation: shimmer 4s ease-in-out infinite;
 }
 
 .entry-names span {
@@ -168,6 +300,12 @@ h1,h2,h3 {
   color: white;
   cursor: pointer;
   font-family: 'Montserrat',sans-serif;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.open-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #b6975855;
 }
 
 /* PORTADA FOTOGRÁFICA */
@@ -196,6 +334,7 @@ h1,h2,h3 {
   color: white;
   line-height: .85;
   margin: 25px 0;
+  animation: shimmer 4s ease-in-out infinite;
 }
 
 .hero-date {
@@ -209,6 +348,12 @@ h1,h2,h3 {
   font-size: 18px;
   color: white;
   margin-top: 25px;
+}
+
+.hero-flower {
+  font-size: 45px;
+  color: #f1dfb8;
+  animation: flowerFloat 4s ease-in-out infinite;
 }
 
 /* CONTENIDO */
@@ -279,6 +424,59 @@ h1,h2,h3 {
   color: var(--gold);
 }
 
+/* FAMILIAS Y PADRINOS */
+
+.family { background: white; }
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+  max-width: 700px;
+  margin: 35px auto;
+}
+
+.family-box {
+  padding: 20px 12px;
+  border: 1px solid var(--gold-light);
+  background: #fffefa;
+  transition: transform .4s, box-shadow .4s;
+}
+
+.family-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px #b6975822;
+}
+
+.family-box h3 {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.family-box p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.thanks {
+  max-width: 620px;
+  margin: 25px auto 0;
+  padding: 25px 20px;
+  border: 1px solid var(--gold-light);
+  background: #fffefa;
+}
+
+.thanks h3 {
+  color: #b69758;
+  font-size: 24px;
+}
+
+.thanks p {
+  line-height: 2;
+  font-size: 14px;
+  color: #817769;
+}
+
 /* FECHA */
 
 .date-section { background: white; }
@@ -307,6 +505,7 @@ h1,h2,h3 {
   border: 1px solid var(--gold-light);
   padding: 15px 12px;
   min-width: 75px;
+  background: #fffefa;
 }
 
 .time-box strong {
@@ -340,6 +539,12 @@ h1,h2,h3 {
   background: #e8e0d2;
   border: 5px solid white;
   box-shadow: 0 5px 18px rgba(0,0,0,.07);
+  transition: transform .4s, box-shadow .4s;
+}
+
+.photo-grid img:hover {
+  transform: scale(1.025);
+  box-shadow: 0 8px 25px #b6975833;
 }
 
 .photo-grid .large {
@@ -357,7 +562,10 @@ h1,h2,h3 {
   padding: 30px 20px;
   border: 1px solid var(--gold-light);
   background: #fffefa;
+  transition: transform .4s;
 }
+
+.location-card:hover { transform: translateY(-4px); }
 
 .location-card h3 {
   color: var(--gold);
@@ -391,7 +599,10 @@ h1,h2,h3 {
   align-items: flex-start;
   padding: 20px 10px;
   border-bottom: 1px solid #d8c9a9;
+  transition: padding-left .3s;
 }
+
+.program-item:hover { padding-left: 18px; }
 
 .program-number {
   font-family: 'Playfair Display',serif;
@@ -412,45 +623,95 @@ h1,h2,h3 {
   color: #817769;
 }
 
-/* FAMILIAS Y PADRINOS */
+/* CONFIRMACIÓN DE ASISTENCIA */
 
-.family { background: white; }
-
-.family-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 25px;
-  max-width: 700px;
-  margin: 35px auto;
+.rsvp {
+  background: linear-gradient(145deg,#fffefa,#f0eadf);
 }
 
-.family-box h3 {
-  color: var(--gold);
-  font-size: 22px;
-}
-
-.family-box p {
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.thanks {
-  max-width: 620px;
-  margin: 25px auto 0;
-  padding: 25px 20px;
+.rsvp-card {
+  max-width: 570px;
+  margin: 30px auto 0;
+  padding: 35px 25px;
+  background: rgba(255,255,255,.92);
   border: 1px solid var(--gold-light);
-  background: #fffefa;
+  box-shadow: 0 8px 25px #b6975818;
 }
 
-.thanks h3 {
-  color: #b69758;
-  font-size: 24px;
-}
-
-.thanks p {
-  line-height: 2;
+.rsvp-card p {
   font-size: 14px;
-  color: #817769;
+  line-height: 1.8;
+}
+
+.rsvp-card label {
+  display: block;
+  text-align: left;
+  color: #927747;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+
+.rsvp-card input[type="text"] {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d9c59a;
+  background: #fffefa;
+  border-radius: 5px;
+  font-family: 'Montserrat',sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.rsvp-card input[type="text"]:focus {
+  border-color: #a88950;
+  box-shadow: 0 0 0 3px #b697581c;
+}
+
+.attendance-options {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.attendance-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 13px;
+  border: 1px solid var(--gold-light);
+  border-radius: 5px;
+  background: #fffefa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.attendance-option input {
+  accent-color: #a88950;
+  width: 17px;
+  height: 17px;
+}
+
+.whatsapp-btn {
+  display: inline-block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 35px;
+  background: linear-gradient(110deg,#a88950,#c9ad76);
+  color: white;
+  font-family: 'Montserrat',sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #b6975855;
 }
 
 /* CIERRE */
@@ -486,6 +747,16 @@ footer {
   .family-grid { grid-template-columns: 1fr; }
 
   .cover-card { min-height: 90vh; }
+
+  .rsvp-card { padding: 28px 18px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
@@ -497,7 +768,15 @@ footer {
 <div class="cover" id="cover">
   <div class="cover-card">
 
+    <div class="flower one">❀</div>
+    <div class="flower three">✿</div>
+
     <div class="gold-line"></div>
+
+    <div class="rings" aria-label="Anillos de boda">
+      <div class="ring"></div>
+      <div class="ring"></div>
+    </div>
 
     <p class="eyebrow">NOS CASAMOS</p>
 
@@ -530,6 +809,7 @@ footer {
       Abrir invitación ›
     </button>
 
+    <div class="flower two">❁</div>
   </div>
 </div>
 
@@ -538,7 +818,15 @@ footer {
 <!-- PORTADA FOTOGRÁFICA -->
 
 <section class="hero-photo">
+  <div class="flower one">❀</div>
+  <div class="flower three">✿</div>
+
   <p class="eyebrow">NUESTRA BODA</p>
+
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
 
   <h1>
     Joseph<br>&<br>Jesica
@@ -553,18 +841,25 @@ footer {
     Una celebración de fe, amor y gratitud
   </p>
 
-  <div class="script" style="font-size:45px;color:#f1dfb8;">
-    ❀
-  </div>
+  <div class="hero-flower">❀</div>
+  <div class="flower two">❁</div>
 </section>
 
 <!-- BIENVENIDA -->
 
 <section class="intro">
+  <div class="flower one">❀</div>
+  <div class="flower two">✿</div>
+
   <p class="eyebrow">Un día especial</p>
   <h2>¡Nos casamos!</h2>
   <div class="script">Y queremos compartirlo contigo</div>
   <div class="gold-line"></div>
+
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
 
   <p class="bible">
     “Y cordón de tres dobleces no se rompe pronto”.
@@ -575,6 +870,9 @@ footer {
 <!-- NOMBRES -->
 
 <section class="names">
+  <div class="flower one">❀</div>
+  <div class="flower two">❁</div>
+
   <p class="eyebrow">Celebrando el amor</p>
 
   <div class="name-card">
@@ -599,9 +897,73 @@ footer {
   </p>
 </section>
 
-<!-- FECHA -->
+<!-- FAMILIAS Y PADRINOS -->
+
+<section class="family">
+  <div class="flower one">❀</div>
+  <div class="flower two">✿</div>
+
+  <p class="eyebrow">Con mucho cariño</p>
+  <h2>Nuestras familias</h2>
+  <div class="gold-line"></div>
+
+  <div class="family-grid">
+
+    <div class="family-box">
+      <h3>Padres del novio</h3>
+      <p>
+        Antonio Romero Cruz<br>
+        Dina Pacheco Vila
+      </p>
+    </div>
+
+    <div class="family-box">
+      <h3>Padres de la novia</h3>
+      <p>
+        Julián Durand Vila<br>
+        Fortunata Huaman Guerra
+      </p>
+    </div>
+
+  </div>
+
+  <div class="gold-line"></div>
+
+  <h3 style="color:#b69758;">Nuestros padrinos</h3>
+
+  <p style="line-height:1.9;font-size:14px;">
+    Jorge Huamani Azurza<br>
+    Janett Vargas Quintero
+  </p>
+
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+
+  <div class="thanks">
+    <h3>Con gratitud a nuestros padrinos</h3>
+
+    <div class="gold-line"></div>
+
+    <p>
+      A nuestros queridos padrinos, gracias por aceptar
+      acompañarnos en este momento tan especial de nuestras
+      vidas. Su cariño, apoyo y buenos consejos son un regalo
+      que atesoramos en nuestros corazones. Gracias por ser
+      parte de esta nueva etapa y por acompañarnos con sus
+      oraciones y bendiciones. Que Dios los bendiga siempre
+      y les recompense todo el cariño que nos brindan.
+    </p>
+  </div>
+</section>
+
+<!-- FECHA Y CUENTA REGRESIVA -->
 
 <section class="date-section">
+  <div class="flower one">❀</div>
+  <div class="flower two">❁</div>
+
   <p class="eyebrow">Reserva esta fecha</p>
   <h2>Febrero</h2>
   <div class="date-number">06</div>
@@ -638,6 +1000,9 @@ footer {
 <!-- FOTOGRAFÍAS -->
 
 <section class="gallery">
+  <div class="flower one">❀</div>
+  <div class="flower two">✿</div>
+
   <p class="eyebrow">Nuestros recuerdos</p>
   <h2>Momentos especiales</h2>
   <div class="gold-line"></div>
@@ -654,6 +1019,9 @@ footer {
 <!-- LUGARES -->
 
 <section class="locations">
+  <div class="flower one">❀</div>
+  <div class="flower two">❁</div>
+
   <p class="eyebrow">Acompáñanos</p>
   <h2>¿Dónde será?</h2>
   <div class="gold-line"></div>
@@ -684,6 +1052,9 @@ footer {
 <!-- PROGRAMA -->
 
 <section class="program">
+  <div class="flower one">❀</div>
+  <div class="flower two">✿</div>
+
   <p class="eyebrow">Un día para recordar</p>
   <h2>Programa de nuestra celebración</h2>
   <div class="script">Compartiremos juntos</div>
@@ -758,66 +1129,71 @@ footer {
   </div>
 </section>
 
-<!-- FAMILIAS Y PADRINOS -->
+<!-- CONFIRMACIÓN DE ASISTENCIA -->
 
-<section class="family">
-  <p class="eyebrow">Con mucho cariño</p>
-  <h2>Nuestras familias</h2>
+<section class="rsvp" id="confirmacion">
+  <div class="flower one">❀</div>
+  <div class="flower two">✿</div>
+
+  <p class="eyebrow">Queremos contar contigo</p>
+  <h2>Confirma tu asistencia</h2>
+  <div class="script" style="font-size:36px;">Será una alegría compartir contigo</div>
   <div class="gold-line"></div>
 
-  <div class="family-grid">
-
-    <div class="family-box">
-      <h3>Padres del novio</h3>
-      <p>
-        Antonio Romero Cruz<br>
-        Dina Pacheco Vila
-      </p>
-    </div>
-
-    <div class="family-box">
-      <h3>Padres de la novia</h3>
-      <p>
-        Julián Durand Vila<br>
-        Fortunata Huaman Guerra
-      </p>
-    </div>
-
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
   </div>
 
-  <div class="gold-line"></div>
-
-  <h3 style="color:#b69758;">Nuestros padrinos</h3>
-
-  <p style="line-height:1.9;font-size:14px;">
-    Jorge Huamani Azurza<br>
-    Janett Vargas Quintero
-  </p>
-
-  <!-- AGRADECIMIENTO A LOS PADRINOS -->
-
-  <div class="thanks">
-    <h3>Con gratitud a nuestros padrinos</h3>
-
-    <div class="gold-line"></div>
-
+  <div class="rsvp-card">
     <p>
-      A nuestros queridos padrinos, gracias por aceptar
-      acompañarnos en este momento tan especial de nuestras
-      vidas. Su cariño, apoyo y buenos consejos son un regalo
-      que atesoramos en nuestros corazones. Gracias por ser
-      parte de esta nueva etapa y por acompañarnos con sus
-      oraciones y bendiciones. Que Dios los bendiga siempre
-      y les recompense todo el cariño que nos brindan.
+      Por favor, déjanos saber si podrás acompañarnos
+      en este día tan especial.
     </p>
+
+    <form id="rsvpForm">
+      <label for="guestName">Tu nombre completo</label>
+      <input
+        type="text"
+        id="guestName"
+        placeholder="Escribe tu nombre"
+        required
+      >
+
+      <label>¿Podrás asistir?</label>
+
+      <div class="attendance-options">
+        <label class="attendance-option">
+          <input type="radio" name="attendance" value="Sí, asistiré" required>
+          Sí, asistiré
+        </label>
+
+        <label class="attendance-option">
+          <input type="radio" name="attendance" value="No podré asistir">
+          No podré asistir
+        </label>
+      </div>
+
+      <button type="submit" class="whatsapp-btn">
+        Enviar confirmación por WhatsApp
+      </button>
+    </form>
   </div>
 </section>
 
 <!-- MENSAJE FINAL -->
 
 <section class="final">
+  <div class="flower one">❀</div>
+  <div class="flower two">❁</div>
+
   <p class="eyebrow">El amor es un regalo de Dios</p>
   <h2>¡Te esperamos!</h2>
+
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
 
   <div class="script">Joseph & Jesica</div>
 
@@ -839,14 +1215,23 @@ footer {
 </footer>
 
 </main>
+
 <audio id="musica" src="AudioCutter_TU AMOR ES UN SUEÑO  Tercer Cielo  Video en HD(2).mp3" loop></audio>
+
 <script>
 function openInvitation() {
   document.getElementById('cover').style.display = 'none';
   document.getElementById('invitation').style.display = 'block';
+
   window.scrollTo(0, 0);
-document.getElementById('musica').play();
+
+  const musica = document.getElementById('musica');
+  musica.play().catch(error => {
+    console.log('La reproducción necesita una interacción del usuario.');
+  });
 }
+
+/* CUENTA REGRESIVA */
 
 const weddingDate =
   new Date('2027-02-06T10:30:00-05:00').getTime();
@@ -876,6 +1261,63 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+/* ANIMACIONES AL DESLIZAR LA PÁGINA */
+
+const revealElements = document.querySelectorAll(
+  'main section, .family-box, .thanks, .location-card, .program-item, .rsvp-card'
+);
+
+revealElements.forEach(element => {
+  element.classList.add('reveal');
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+} else {
+  revealElements.forEach(element => {
+    element.classList.add('visible');
+  });
+}
+
+/* CONFIRMACIÓN POR WHATSAPP */
+
+document.getElementById('rsvpForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById('guestName').value.trim();
+  const attendance = document.querySelector(
+    'input[name="attendance"]:checked'
+  );
+
+  if (!name || !attendance) {
+    alert('Por favor, completa tu nombre y selecciona una respuesta.');
+    return;
+  }
+
+  const message =
+    'Hola, soy ' + name +
+    '. Mi confirmación para la boda de Joseph y Jesica es: ' +
+    attendance.value + '.';
+
+  const whatsappURL =
+    'https://wa.me/51987651763?text=' + encodeURIComponent(message);
+
+  window.open(whatsappURL, '_blank');
+});
 </script>
 
 </body>
