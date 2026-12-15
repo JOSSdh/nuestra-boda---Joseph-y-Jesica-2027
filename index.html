@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Boda | Joseph & Jesica</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #b69758;
+  --gold-light: #e5d5b1;
+  --cream: #faf8f2;
+  --dark: #51483c;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+section { padding: 75px 20px; }
+
+h1,h2,h3 {
+  font-family: 'Playfair Display',serif;
+  font-weight: 400;
+}
+
+.script {
+  font-family: 'Great Vibes',cursive;
+  color: var(--gold);
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.gold-line {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+/* ENTRADA */
+
+.cover {
+  min-height: 100vh;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg,#f7f3e9,#ffffff,#eee5d3);
+  color: #80683f;
+}
+
+.cover-card {
+  width: 100%;
+  max-width: 570px;
+  min-height: 90vh;
+  padding: 35px 22px;
+  border: 1px solid #d9c59a;
+  border-radius: 38px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 35px rgba(145,115,62,.10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover .eyebrow {
+  color: #a88950;
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-top: 25px;
+}
+
+.entry-names {
+  font-family: 'Great Vibes',cursive;
+  color: #a88950;
+  font-size: clamp(65px,14vw,90px);
+  line-height: .9;
+  margin: 25px 0;
+}
+
+.entry-names span {
+  display: block;
+  font-size: 48px;
+  margin: 8px;
+}
+
+.entry-date {
+  color: #927747;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+  margin: 20px 0;
+}
+
+.entry-blessing {
+  color: #82745d;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 10px 0 25px;
+}
+
+.envelope {
+  width: 100%;
+  max-width: 430px;
+  height: 225px;
+  background: linear-gradient(145deg,#fff,#f8f5ed);
+  border: 1px solid #e1d4b9;
+  box-shadow: 0 8px 20px rgba(145,115,62,.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 5px 0 30px;
+}
+
+.envelope-initials {
+  font-family: 'Great Vibes',cursive;
+  color: #a88950;
+  font-size: 57px;
+}
+
+.envelope-initials span {
+  font-family: sans-serif;
+  font-size: 35px;
+}
+
+.wax-seal {
+  position: absolute;
+  bottom: -20px;
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #b69758;
+  border: 3px solid #e5d5b1;
+  color: white;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px #0002;
+}
+
+.open-btn {
+  background: linear-gradient(110deg,#a88950,#c9ad76);
+  border: none;
+  border-radius: 40px;
+  padding: 17px 38px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 20px;
+  color: white;
+  cursor: pointer;
+  font-family: 'Montserrat',sans-serif;
+}
+
+/* PORTADA FOTOGRÁFICA */
+
+.hero-photo {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  color: white;
+  background:
+    linear-gradient(rgba(35,28,18,.40),rgba(35,28,18,.48)),
+    url('imagenes/portada.jpg') center center / cover no-repeat;
+}
+
+.hero-photo .eyebrow {
+  color: #f5e5c3;
+  letter-spacing: 6px;
+}
+
+.hero-photo h1 {
+  font-family: 'Great Vibes',cursive;
+  font-size: clamp(65px,13vw,100px);
+  color: white;
+  line-height: .85;
+  margin: 25px 0;
+}
+
+.hero-date {
+  font-size: 14px;
+  letter-spacing: 3px;
+  line-height: 1.9;
+  color: white;
+}
+
+.hero-message {
+  font-size: 18px;
+  color: white;
+  margin-top: 25px;
+}
+
+/* CONTENIDO */
+
+#invitation { display: none; }
+
+.intro {
+  background: var(--cream);
+  padding-top: 85px;
+}
+
+.intro h2 {
+  font-size: 38px;
+  margin: 10px;
+}
+
+.intro .script { font-size: 40px; }
+
+.bible {
+  max-width: 620px;
+  margin: 35px auto 0;
+  line-height: 1.9;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 17px;
+}
+
+.bible small {
+  display: block;
+  margin-top: 12px;
+  color: var(--gold);
+  font-family: 'Montserrat',sans-serif;
+  font-style: normal;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+/* NOVIOS */
+
+.names { background: #f0eadf; }
+
+.name-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 15px;
+}
+
+.person { margin: 30px 0; }
+
+.person span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.person h2 {
+  font-family: 'Great Vibes',cursive;
+  font-size: clamp(50px,12vw,75px);
+  margin: 10px;
+  color: #927747;
+}
+
+.and {
+  font-family: 'Great Vibes',cursive;
+  font-size: 48px;
+  color: var(--gold);
+}
+
+/* FECHA */
+
+.date-section { background: white; }
+
+.date-number {
+  font-family: 'Playfair Display',serif;
+  color: var(--gold);
+  font-size: clamp(45px,10vw,65px);
+  margin: 20px 0;
+}
+
+.date-detail {
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.time-box {
+  border: 1px solid var(--gold-light);
+  padding: 15px 12px;
+  min-width: 75px;
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Playfair Display',serif;
+  font-size: 27px;
+  color: var(--gold);
+}
+
+.time-box span {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* GALERÍA */
+
+.gallery { background: var(--cream); }
+
+.photo-grid {
+  max-width: 950px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.photo-grid img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: #e8e0d2;
+  border: 5px solid white;
+  box-shadow: 0 5px 18px rgba(0,0,0,.07);
+}
+
+.photo-grid .large {
+  grid-column: span 2;
+  height: 390px;
+}
+
+/* UBICACIONES */
+
+.locations { background: white; }
+
+.location-card {
+  max-width: 620px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  border: 1px solid var(--gold-light);
+  background: #fffefa;
+}
+
+.location-card h3 {
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.location-card p {
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.location-card img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+}
+
+/* PROGRAMA */
+
+.program { background: #f0eadf; }
+
+.program-list {
+  max-width: 620px;
+  margin: 40px auto 0;
+  text-align: left;
+}
+
+.program-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px 10px;
+  border-bottom: 1px solid #d8c9a9;
+}
+
+.program-number {
+  font-family: 'Playfair Display',serif;
+  font-size: 27px;
+  color: var(--gold);
+  min-width: 35px;
+}
+
+.program-item h3 {
+  margin: 2px 0 7px;
+  font-size: 19px;
+}
+
+.program-item p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #817769;
+}
+
+/* FAMILIAS Y PADRINOS */
+
+.family { background: white; }
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+  max-width: 700px;
+  margin: 35px auto;
+}
+
+.family-box h3 {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.family-box p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.thanks {
+  max-width: 620px;
+  margin: 25px auto 0;
+  padding: 25px 20px;
+  border: 1px solid var(--gold-light);
+  background: #fffefa;
+}
+
+.thanks h3 {
+  color: #b69758;
+  font-size: 24px;
+}
+
+.thanks p {
+  line-height: 2;
+  font-size: 14px;
+  color: #817769;
+}
+
+/* CIERRE */
+
+.final {
+  padding: 90px 20px;
+  background: linear-gradient(145deg,#eee5d3,#faf8f2,#e8ddc8);
+  color: #66543a;
+}
+
+.final h2 { font-size: 36px; }
+
+.final .script {
+  font-size: 52px;
+  color: #a88950;
+}
+
+footer {
+  padding: 30px 15px;
+  background: #eee7da;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8c7958;
+}
+
+@media(max-width:600px) {
+  section { padding: 60px 17px; }
+
+  .photo-grid img { height: 190px; }
+
+  .photo-grid .large { height: 270px; }
+
+  .family-grid { grid-template-columns: 1fr; }
+
+  .cover-card { min-height: 90vh; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRADA -->
+
+<div class="cover" id="cover">
+  <div class="cover-card">
+
+    <div class="gold-line"></div>
+
+    <p class="eyebrow">NOS CASAMOS</p>
+
+    <h1 class="entry-names">
+      Joseph
+      <span>&</span>
+      Jesica
+    </h1>
+
+    <p class="entry-date">
+      SÁBADO 06 DE FEBRERO DE 2027<br>
+      10:30 A. M.
+    </p>
+
+    <p class="entry-blessing">
+      Con la bendición de Dios<br>
+      y de nuestros padres
+    </p>
+
+    <div class="envelope">
+      <div class="envelope-initials">
+        J <span>♥</span> J
+      </div>
+      <div class="wax-seal">✦</div>
+    </div>
+
+    <div class="gold-line"></div>
+
+    <button class="open-btn" onclick="openInvitation()">
+      Abrir invitación ›
+    </button>
+
+  </div>
+</div>
+
+<main id="invitation">
+
+<!-- PORTADA FOTOGRÁFICA -->
+
+<section class="hero-photo">
+  <p class="eyebrow">NUESTRA BODA</p>
+
+  <h1>
+    Joseph<br>&<br>Jesica
+  </h1>
+
+  <p class="hero-date">
+    SÁBADO 06 DE FEBRERO DE 2027<br>
+    10:30 A. M.
+  </p>
+
+  <p class="hero-message">
+    Una celebración de fe, amor y gratitud
+  </p>
+
+  <div class="script" style="font-size:45px;color:#f1dfb8;">
+    ❀
+  </div>
+</section>
+
+<!-- BIENVENIDA -->
+
+<section class="intro">
+  <p class="eyebrow">Un día especial</p>
+  <h2>¡Nos casamos!</h2>
+  <div class="script">Y queremos compartirlo contigo</div>
+  <div class="gold-line"></div>
+
+  <p class="bible">
+    “Y cordón de tres dobleces no se rompe pronto”.
+    <small>ECLESIASTÉS 4:12 · RVR1960</small>
+  </p>
+</section>
+
+<!-- NOMBRES -->
+
+<section class="names">
+  <p class="eyebrow">Celebrando el amor</p>
+
+  <div class="name-card">
+    <div class="person">
+      <span>El novio</span>
+      <h2>Joseph</h2>
+    </div>
+
+    <div class="and">&</div>
+
+    <div class="person">
+      <span>La novia</span>
+      <h2>Jesica</h2>
+    </div>
+  </div>
+
+  <div class="gold-line"></div>
+
+  <p>
+    Tenemos el honor de invitarte a celebrar
+    nuestra unión matrimonial.
+  </p>
+</section>
+
+<!-- FECHA -->
+
+<section class="date-section">
+  <p class="eyebrow">Reserva esta fecha</p>
+  <h2>Febrero</h2>
+  <div class="date-number">06</div>
+
+  <p class="date-detail">
+    SÁBADO · 2027 · 10:30 A. M.
+  </p>
+
+  <div class="countdown">
+    <div class="time-box">
+      <strong id="days">00</strong>
+      <span>DÍAS</span>
+    </div>
+    <div class="time-box">
+      <strong id="hours">00</strong>
+      <span>HORAS</span>
+    </div>
+    <div class="time-box">
+      <strong id="minutes">00</strong>
+      <span>MINUTOS</span>
+    </div>
+    <div class="time-box">
+      <strong id="seconds">00</strong>
+      <span>SEGUNDOS</span>
+    </div>
+  </div>
+
+  <p class="bible">
+    “Así que no son ya más dos, sino una sola carne”.
+    <small>MATEO 19:6 · RVR1960</small>
+  </p>
+</section>
+
+<!-- FOTOGRAFÍAS -->
+
+<section class="gallery">
+  <p class="eyebrow">Nuestros recuerdos</p>
+  <h2>Momentos especiales</h2>
+  <div class="gold-line"></div>
+
+  <div class="photo-grid">
+    <img class="large" src="imagenes/pareja.jpg" alt="Joseph y Jesica">
+    <img src="imagenes/foto2.jpg" alt="Recuerdo de los novios">
+    <img src="imagenes/foto3.jpg" alt="Recuerdo de los novios">
+    <img src="imagenes/foto4.jpg" alt="Recuerdo de los novios">
+    <img src="imagenes/foto5.jpg" alt="Recuerdo de los novios">
+  </div>
+</section>
+
+<!-- LUGARES -->
+
+<section class="locations">
+  <p class="eyebrow">Acompáñanos</p>
+  <h2>¿Dónde será?</h2>
+  <div class="gold-line"></div>
+
+  <div class="location-card">
+    <h3>Ceremonia religiosa</h3>
+    <p>
+      Iglesia Evangélica Presbiteriana Reformada
+      en el Perú “Esmeralda”<br>
+      Santa Rosa, Jr. Apurímac<br>
+      <strong>Hora: 10:30 a. m.</strong>
+    </p>
+    <img src="imagenes/iglesia.jpg" alt="Iglesia">
+  </div>
+
+  <div class="location-card">
+    <h3>Recepción</h3>
+    <p>
+      Local “Lozano”<br>
+      Jr. Ayacucho, al costado del Colegio
+      “José Gálvez”<br>
+      Santa Rosa - La Mar
+    </p>
+    <img src="imagenes/local.jpg" alt="Local">
+  </div>
+</section>
+
+<!-- PROGRAMA -->
+
+<section class="program">
+  <p class="eyebrow">Un día para recordar</p>
+  <h2>Programa de nuestra celebración</h2>
+  <div class="script">Compartiremos juntos</div>
+  <div class="gold-line"></div>
+
+  <div class="program-list">
+
+    <div class="program-item">
+      <div class="program-number">01</div>
+      <div>
+        <h3>Ceremonia religiosa</h3>
+        <p>10:30 a. m. · Daremos gracias a Dios por nuestra unión.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-number">02</div>
+      <div>
+        <h3>Entrada de los novios</h3>
+        <p>Un momento especial para celebrar nuestra llegada.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-number">03</div>
+      <div>
+        <h3>Recepción de invitados</h3>
+        <p>Compartiremos la alegría de este día con nuestros seres queridos.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-number">04</div>
+      <div>
+        <h3>Almuerzo</h3>
+        <p>Un momento para compartir y disfrutar juntos.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-number">05</div>
+      <div>
+        <h3>Palabras de los familiares</h3>
+        <p>Mensajes y buenos deseos para los recién casados.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-number">06</div>
+      <div>
+        <h3>Vals de los novios</h3>
+        <p>Un baile especial que marcará el inicio de una nueva etapa.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-number">07</div>
+      <div>
+        <h3>Música en vivo</h3>
+        <p>Disfrutaremos de música y alegría en nuestra celebración.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-number">08</div>
+      <div>
+        <h3>Actividades especiales</h3>
+        <p>Momentos preparados para compartir y disfrutar.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAMILIAS Y PADRINOS -->
+
+<section class="family">
+  <p class="eyebrow">Con mucho cariño</p>
+  <h2>Nuestras familias</h2>
+  <div class="gold-line"></div>
+
+  <div class="family-grid">
+
+    <div class="family-box">
+      <h3>Padres del novio</h3>
+      <p>
+        Antonio Romero Cruz<br>
+        Dina Pacheco Vila
+      </p>
+    </div>
+
+    <div class="family-box">
+      <h3>Padres de la novia</h3>
+      <p>
+        Julián Durand Vila<br>
+        Fortunata Huaman Guerra
+      </p>
+    </div>
+
+  </div>
+
+  <div class="gold-line"></div>
+
+  <h3 style="color:#b69758;">Nuestros padrinos</h3>
+
+  <p style="line-height:1.9;font-size:14px;">
+    Jorge Huamani Azurza<br>
+    Janett Vargas Quintero
+  </p>
+
+  <!-- AGRADECIMIENTO A LOS PADRINOS -->
+
+  <div class="thanks">
+    <h3>Con gratitud a nuestros padrinos</h3>
+
+    <div class="gold-line"></div>
+
+    <p>
+      A nuestros queridos padrinos, gracias por aceptar
+      acompañarnos en este momento tan especial de nuestras
+      vidas. Su cariño, apoyo y buenos consejos son un regalo
+      que atesoramos en nuestros corazones. Gracias por ser
+      parte de esta nueva etapa y por acompañarnos con sus
+      oraciones y bendiciones. Que Dios los bendiga siempre
+      y les recompense todo el cariño que nos brindan.
+    </p>
+  </div>
+</section>
+
+<!-- MENSAJE FINAL -->
+
+<section class="final">
+  <p class="eyebrow">El amor es un regalo de Dios</p>
+  <h2>¡Te esperamos!</h2>
+
+  <div class="script">Joseph & Jesica</div>
+
+  <div class="gold-line"></div>
+
+  <p class="bible">
+    “Mejores son dos que uno”.
+    <small>ECLESIASTÉS 4:9 · RVR1960</small>
+  </p>
+
+  <p>
+    Gracias por acompañarnos
+    en este día tan especial.
+  </p>
+</section>
+
+<footer>
+  CON AMOR · JOSEPH & JESICA · 2027
+</footer>
+
+</main>
+
+<script>
+function openInvitation() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('invitation').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+const weddingDate =
+  new Date('2027-02-06T10:30:00-05:00').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = weddingDate - now;
+
+  const values = {
+    days: Math.max(0, Math.floor(distance / 86400000)),
+    hours: Math.max(0, Math.floor(
+      (distance % 86400000) / 3600000
+    )),
+    minutes: Math.max(0, Math.floor(
+      (distance % 3600000) / 60000
+    )),
+    seconds: Math.max(0, Math.floor(
+      (distance % 60000) / 1000
+    ))
+  };
+
+  Object.keys(values).forEach(id => {
+    document.getElementById(id).textContent =
+      String(values[id]).padStart(2, '0');
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
