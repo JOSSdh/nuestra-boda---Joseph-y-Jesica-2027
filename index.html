@@ -839,12 +839,13 @@ footer {
 </footer>
 
 </main>
-
+<audio id="musica" src="NOMBRE-DE-TU-CANCION.mp3" loop></audio>
 <script>
 function openInvitation() {
   document.getElementById('cover').style.display = 'none';
   document.getElementById('invitation').style.display = 'block';
   window.scrollTo(0, 0);
+document.getElementById('musica').play();
 }
 
 const weddingDate =
