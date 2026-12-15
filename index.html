@@ -51,7 +51,7 @@ h1,h2,h3 {
   margin: 22px auto;
 }
 
-/* FLORES DECORATIVAS */
+/* FLORES DECORATIVAS PEQUEÑAS */
 .flower {
   position: absolute;
   color: #c5a66d;
@@ -194,7 +194,7 @@ h1,h2,h3 {
   animation:softAppear 1.4s ease both;
 }
 
-/* RAMO FLORAL: SOLO ESQUINA SUPERIOR DERECHA */
+/* RAMO DE LA PORTADA */
 .bouquet-corner {
   position:absolute;
   top:5px;
@@ -304,6 +304,34 @@ h1,h2,h3 {
 .open-btn:hover {
   transform:translateY(-3px);
   box-shadow:0 8px 20px #b6975855;
+}
+
+/* RAMOS FIJOS EN LA INVITACIÓN ABIERTA */
+.invitation-bouquet {
+  position:fixed;
+  width:145px;
+  height:145px;
+  object-fit:contain;
+  pointer-events:none;
+  z-index:1000;
+  opacity:0;
+  animation:bouquetAppear 1.8s ease forwards, bouquetFloat 6s ease-in-out 1.8s infinite;
+}
+.invitation-bouquet.top-right {
+  top:8px;
+  right:5px;
+}
+.invitation-bouquet.bottom-left {
+  bottom:8px;
+  left:5px;
+}
+@keyframes bouquetAppear {
+  from { opacity:0; }
+  to { opacity:.96; }
+}
+@keyframes bouquetFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-7px); }
 }
 
 /* PORTADA FOTOGRÁFICA */
@@ -606,6 +634,21 @@ footer {
     right:5px;
   }
 
+  .invitation-bouquet {
+    width:105px;
+    height:105px;
+  }
+
+  .invitation-bouquet.top-right {
+    top:5px;
+    right:2px;
+  }
+
+  .invitation-bouquet.bottom-left {
+    bottom:5px;
+    left:2px;
+  }
+
   .entry-names { font-size:clamp(60px,13vw,78px); }
   .envelope { height:190px; }
 }
@@ -630,7 +673,7 @@ footer {
 <div class="cover" id="cover">
   <div class="cover-card">
 
-    <!-- ÚNICO RAMO FLORAL EN LA ESQUINA SUPERIOR DERECHA -->
+    <!-- RAMO FLORAL DE LA PORTADA -->
     <img
       class="bouquet-corner"
       src="imagenes/a_decorative_floral_corner_arrangement_on_a_transp(1).png"
@@ -678,6 +721,21 @@ footer {
 </div>
 
 <main id="invitation">
+
+<!-- NUEVOS RAMOS DEL DISEÑO 8: SOLO APARECEN AL ABRIR LA INVITACIÓN -->
+<img
+  class="invitation-bouquet top-right"
+  src="imagenes/diseno8-superior-derecho.png"
+  alt=""
+  aria-hidden="true"
+>
+
+<img
+  class="invitation-bouquet bottom-left"
+  src="imagenes/diseno8-inferior-izquierdo.png"
+  alt=""
+  aria-hidden="true"
+>
 
 <!-- PORTADA FOTOGRÁFICA -->
 <section class="hero-photo">
@@ -799,10 +857,9 @@ footer {
     <img src="imagenes/1797359052179~2.jpg" alt="Recuerdo de los novios">
     <img src="imagenes/1797305513050.jpg" alt="Recuerdo de los novios">
     <img src="imagenes/IMG-20261215-WA0034.jpg" alt="Recuerdo de los novios">
-    <img src="imagenes/1797305521400.jpg" alt="Recuerdo de los novios">   
-    <img src="imagenes/1797358867884.jpg" alt="Recuerdo de los novios">  
-    <img src="imagenes/1797360827303~2.jpg" alt="Recuerdo de los novios">  
- 
+    <img src="imagenes/1797305521400.jpg" alt="Recuerdo de los novios">
+    <img src="imagenes/1797358867884.jpg" alt="Recuerdo de los novios">
+    <img src="imagenes/1797360827303~2.jpg" alt="Recuerdo de los novios">
   </div>
 </section>
 
