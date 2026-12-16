@@ -224,14 +224,11 @@ h1,h2,h3 {
   position:relative;
   z-index:6;
 }
-
-/* Y MÁS PEQUEÑA EN LA PORTADA */
 .entry-names span {
   display:block;
   font-size:32px;
   margin:5px;
 }
-
 .entry-date {
   color:#927747;
   font-size:12px;
@@ -364,6 +361,14 @@ h1,h2,h3 {
   margin:25px 0;
   animation:shimmer 4s ease-in-out infinite;
 }
+
+/* Y PEQUEÑA ENTRE LOS NOMBRES DE LA FOTO */
+.hero-photo h1 .hero-and {
+  display:inline-block;
+  font-size:.48em;
+  line-height:.8;
+}
+
 .hero-date { font-size:14px; letter-spacing:3px; line-height:1.9; color:white; }
 .hero-message { font-size:18px; color:white; margin-top:25px; }
 .hero-flower {
@@ -754,7 +759,7 @@ footer {
   <div class="flower three">✿</div>
   <p class="eyebrow">NUESTRA BODA</p>
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
-  <h1>Joseph<br>Y<br>Jesica</h1>
+  <h1>Joseph<br><span class="hero-and">Y</span><br>Jesica</h1>
   <p class="hero-date">SÁBADO 06 DE FEBRERO DE 2027<br>10:30 A. M.</p>
   <p class="hero-message">Una celebración de fe, amor y gratitud</p>
   <div class="hero-flower">❀</div>
