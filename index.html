@@ -34,6 +34,7 @@ section {
   padding: 75px 20px;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 /* FLORES EN LAS CUATRO ESQUINAS DE LAS SECCIONES */
@@ -47,16 +48,17 @@ section:not(.hero-photo)::before {
     url("imagenes/rosa_esquina_inferior_izquierda.png"),
     url("imagenes/rosa_esquina_inferior_derecha.png");
   background-position:
-    top left,
-    top right,
-    bottom left,
-    bottom right;
+    left top,
+    right top,
+    left bottom,
+    right bottom;
   background-size: 85px 85px;
   background-repeat: no-repeat;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
+/* EVITA QUE LAS FLORES SE DESPLACEN */
 section:not(.hero-photo) > * {
   position: relative;
   z-index: 1;
@@ -64,23 +66,34 @@ section:not(.hero-photo) > * {
 
 /* LA PORTADA FOTOGRÁFICA NO LLEVA FLORES */
 .hero-photo::before {
-  display: none;
+  display: none !important;
 }
 
 /* FLORES DE LA TARJETA INICIAL: SOLO DOS ESQUINAS */
+.cover-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
 .cover-card::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    url("imagenes/rosa_esquina_superior_derecha.png");
+    url("imagenes/rosa_esquina_superior_derecha.png"),
     url("imagenes/rosa_esquina_inferior_izquierda.png");
   background-position:
-    top right,
-    bottom left;
-  background-size: 105px 105px;
+    right top,
+    left bottom;
+  background-size: 105px 105px, 105px 105px;
   background-repeat: no-repeat;
   pointer-events: none;
+  z-index: 0;
+}
+
+.cover-card > * {
+  position: relative;
   z-index: 2;
 }
 
@@ -726,11 +739,11 @@ footer {
   section { padding:60px 17px; }
 
   section:not(.hero-photo)::before {
-    background-size:65px 65px;
+    background-size:60px 60px;
   }
 
   .cover-card::before {
-    background-size:85px 85px;
+    background-size:75px 75px, 75px 75px;
   }
 
   .photo-grid img { height:190px; }
