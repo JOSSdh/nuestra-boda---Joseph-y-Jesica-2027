@@ -37,7 +37,7 @@ section {
   isolation: isolate;
 }
 
-/* FLORES EN LAS CUATRO ESQUINAS DE LAS SECCIONES */
+/* ROSAS ORIGINALES EN LAS CUATRO ESQUINAS */
 section:not(.hero-photo)::before {
   content: "";
   position: absolute;
@@ -58,13 +58,28 @@ section:not(.hero-photo)::before {
   z-index: -1;
 }
 
+/* NUEVAS FLORCITAS PEQUEÑAS EN LOS ESPACIOS BLANCOS */
+section:not(.hero-photo)::after {
+  content: "✿";
+  position: absolute;
+  top: 48%;
+  right: 5%;
+  color: var(--melon);
+  font-size: 25px;
+  opacity: .48;
+  pointer-events: none;
+  z-index: -1;
+  text-shadow:
+    -72vw 95px 0 rgba(233,154,141,.45);
+}
+
 /* EVITA QUE LAS FLORES SE DESPLACEN */
 section:not(.hero-photo) > * {
   position: relative;
   z-index: 1;
 }
 
-/* LA PORTADA FOTOGRÁFICA NO LLEVA FLORES */
+/* LA PORTADA FOTOGRÁFICA NO LLEVA LAS ROSAS DE ESQUINA */
 .hero-photo::before {
   display: none !important;
 }
@@ -124,7 +139,7 @@ p { color: var(--olive-light); }
   margin: 22px auto;
 }
 
-/* FLORES CENTRALES */
+/* FLORES CENTRALES ORIGINALES */
 .flower-divider {
   width: 100%;
   display: flex;
@@ -392,7 +407,7 @@ p { color: var(--olive-light); }
   box-shadow:0 8px 20px #4f5b3255;
 }
 
-/* PORTADA FOTOGRÁFICA: SIN FLORES */
+/* PORTADA FOTOGRÁFICA CON FLOR GRANDE COLOR MELÓN */
 .hero-photo {
   min-height:100vh;
   display:flex;
@@ -404,6 +419,29 @@ p { color: var(--olive-light); }
   background:
     linear-gradient(rgba(35,28,18,.40),rgba(35,28,18,.48)),
     url('imagenes/1797351522893.jpg') center center / cover no-repeat;
+}
+
+/* FLOR GRANDE CENTRAL */
+.hero-photo::after {
+  content:"✿";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family:serif;
+  font-size:clamp(220px,45vw,390px);
+  line-height:1;
+  color:var(--melon);
+  opacity:.27;
+  pointer-events:none;
+  z-index:0;
+  text-shadow:0 0 25px rgba(245,212,206,.35);
+}
+
+/* TEXTO Y ELEMENTOS SOBRE LA FLOR */
+.hero-photo > * {
+  position:relative;
+  z-index:1;
 }
 
 .hero-photo .eyebrow { color:#ffffff; letter-spacing:6px; }
@@ -742,6 +780,18 @@ footer {
     background-size:60px 60px;
   }
 
+  section:not(.hero-photo)::after {
+    font-size:19px;
+    right:4%;
+    text-shadow:
+      -72vw 75px 0 rgba(233,154,141,.45);
+  }
+
+  .hero-photo::after {
+    font-size:clamp(210px,65vw,300px);
+    opacity:.25;
+  }
+
   .cover-card::before {
     background-size:75px 75px, 75px 75px;
   }
@@ -786,7 +836,7 @@ footer {
   <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
 </div>
 
-<!-- TARJETA INICIAL: SOLO DOS FLORES -->
+<!-- TARJETA INICIAL: SOLO DOS ROSAS -->
 <div class="cover" id="cover">
   <div class="cover-card">
 
@@ -831,7 +881,7 @@ footer {
 
 <main id="invitation">
 
-<!-- PORTADA FOTOGRÁFICA: SIN FLORES -->
+<!-- PORTADA FOTOGRÁFICA CON FLOR CENTRAL -->
 <section class="hero-photo">
   <p class="eyebrow">NUESTRA BODA</p>
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
