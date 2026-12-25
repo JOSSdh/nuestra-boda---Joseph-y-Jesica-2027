@@ -822,6 +822,145 @@ footer {
   .envelope { height:190px; }
 }
 
+/* =================================================
+   AJUSTE EXCLUSIVO DE LA PORTADA INICIAL
+   TODO EL CONTENIDO DE LA INVITACIÓN SIGUE IGUAL
+   ================================================= */
+
+.cover {
+  height:100vh;
+  min-height:100vh;
+  padding:10px;
+  height:100svh;
+  min-height:100svh;
+}
+
+.cover-card {
+  height:calc(100vh - 24px);
+  min-height:0;
+  max-height:calc(100vh - 24px);
+  padding:12px 18px;
+  justify-content:space-evenly;
+  height:calc(100svh - 24px);
+  max-height:calc(100svh - 24px);
+}
+
+.cover-card > .gold-line {
+  margin:5px auto;
+  flex-shrink:0;
+}
+
+.cover .rings {
+  height:clamp(34px,6vh,52px);
+  margin:3px auto;
+  flex-shrink:0;
+}
+
+.cover .ring {
+  width:clamp(30px,5vh,40px);
+  height:clamp(30px,5vh,40px);
+}
+
+.cover .eyebrow {
+  font-size:clamp(10px,1.5vh,13px);
+  margin:2px 0;
+}
+
+.entry-names {
+  font-size:clamp(48px,10vh,76px);
+  line-height:.82;
+  margin:5px 0;
+  flex-shrink:0;
+}
+
+.entry-names span {
+  font-size:clamp(22px,3.5vh,30px);
+  margin:2px;
+}
+
+.entry-date {
+  font-size:clamp(9px,1.5vh,12px);
+  line-height:1.6;
+  margin:5px 0;
+  letter-spacing:1.5px;
+  flex-shrink:0;
+}
+
+.entry-blessing {
+  font-size:clamp(11px,1.8vh,15px);
+  line-height:1.4;
+  margin:3px 0;
+  flex-shrink:0;
+}
+
+.envelope {
+  height:clamp(85px,16vh,140px);
+  max-width:340px;
+  margin:4px 0 12px;
+  flex-shrink:1;
+}
+
+.envelope-initials {
+  font-size:clamp(38px,7vh,52px);
+}
+
+.envelope-initials span {
+  font-size:clamp(24px,4vh,32px);
+}
+
+.wax-seal {
+  width:36px;
+  height:36px;
+  left:calc(50% - 18px);
+  bottom:-16px;
+}
+
+.open-btn {
+  padding:12px 30px;
+  font-size:12px;
+  margin-top:4px;
+  flex-shrink:0;
+}
+
+/* AJUSTE PARA CELULARES DE PANTALLA BAJITA */
+@media(max-height:700px) {
+  .cover-card {
+    padding:8px 16px;
+  }
+
+  .cover .rings {
+    height:32px;
+    margin:2px auto;
+  }
+
+  .entry-names {
+    font-size:clamp(43px,8.5vh,62px);
+    margin:3px 0;
+  }
+
+  .entry-date {
+    margin:3px 0;
+  }
+
+  .entry-blessing {
+    margin:2px 0;
+  }
+
+  .envelope {
+    height:clamp(75px,13vh,100px);
+    margin:2px 0 8px;
+  }
+
+  .open-btn {
+    margin-top:2px;
+    padding:10px 25px;
+  }
+
+  .cover-card > .gold-line {
+    margin:3px auto;
+  }
+}
+
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation-duration:.01ms !important;
