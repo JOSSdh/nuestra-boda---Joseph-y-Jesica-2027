@@ -37,7 +37,7 @@ section {
   isolation: isolate;
 }
 
-/* ROSAS ORIGINALES EN LAS CUATRO ESQUINAS */
+/* ROSAS ORIGINALES EN LAS CUATRO ESQUINAS DE LA INVITACIÓN */
 section:not(.hero-photo)::before {
   content: "";
   position: absolute;
@@ -52,7 +52,7 @@ section:not(.hero-photo)::before {
     right top,
     left bottom,
     right bottom;
-  background-size: 85px 85px;
+  background-size: 120px 120px;
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: -1;
@@ -777,8 +777,9 @@ footer {
 @media(max-width:600px) {
   section { padding:60px 17px; }
 
+  /* LAS CUATRO FLORES DE LAS SECCIONES: MÁS GRANDES */
   section:not(.hero-photo)::before {
-    background-size:60px 60px;
+    background-size:85px 85px;
   }
 
   section:not(.hero-photo)::after {
@@ -794,6 +795,7 @@ footer {
     bottom:25px;
   }
 
+  /* LAS DOS ROSAS DE ABRIR INVITACIÓN SE CONSERVAN IGUAL */
   .cover-card::before {
     background-size:75px 75px, 75px 75px;
   }
