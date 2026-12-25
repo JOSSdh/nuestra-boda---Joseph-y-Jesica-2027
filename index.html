@@ -233,6 +233,69 @@ p { color: var(--olive-light); }
   100% { transform:translateY(-110vh) rotate(15deg); opacity:0; }
 }
 
+/* NUEVO ESTALLIDO A PANTALLA COMPLETA AL ABRIR */
+.opening-burst {
+  position:fixed;
+  inset:0;
+  z-index:10001;
+  pointer-events:none;
+  overflow:hidden;
+  display:none;
+}
+
+.opening-burst.active {
+  display:block;
+}
+
+.opening-burst span {
+  position:absolute;
+  left:var(--origin-x);
+  top:var(--origin-y);
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background:var(--melon);
+  opacity:0;
+  box-shadow:0 0 12px rgba(233,154,141,.7);
+  transform:translate(-50%,-50%) scale(.2);
+}
+
+.opening-burst span:nth-child(3n) {
+  background:var(--melon-light);
+  border-radius:2px;
+}
+
+.opening-burst span:nth-child(4n) {
+  background:#f0b5aa;
+}
+
+.opening-burst.active span {
+  animation:openingMelonBurst 1.2s cubic-bezier(.12,.65,.25,1) var(--delay) forwards;
+}
+
+@keyframes openingMelonBurst {
+  0% {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.2) rotate(0deg);
+  }
+  12% {
+    opacity:1;
+  }
+  65% {
+    opacity:.95;
+  }
+  100% {
+    opacity:0;
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        calc(-50% + var(--dy))
+      )
+      scale(1.2)
+      rotate(220deg);
+  }
+}
+
 /* ANIMACIONES */
 .reveal {
   opacity:0;
@@ -838,7 +901,6 @@ footer {
 @media(max-width:600px) {
   section { padding:60px 17px; }
 
-  /* LAS CUATRO FLORES DE LAS SECCIONES: MÁS GRANDES */
   section:not(.hero-photo)::before {
     background-size:85px 85px;
   }
@@ -850,13 +912,11 @@ footer {
       -72vw 75px 0 rgba(233,154,141,.45);
   }
 
-  /* FLOR ROSA MELÓN PEQUEÑA EN LA PARTE INFERIOR */
   .hero-photo::after {
     font-size:48px;
     bottom:25px;
   }
 
-  /* LAS DOS ROSAS DE ABRIR INVITACIÓN SE CONSERVAN IGUAL */
   .cover-card::before {
     background-size:75px 75px, 75px 75px;
   }
@@ -885,11 +945,7 @@ footer {
   .envelope { height:190px; }
 }
 
-/* =================================================
-   AJUSTE EXCLUSIVO DE LA PORTADA INICIAL
-   TODO EL CONTENIDO DE LA INVITACIÓN SIGUE IGUAL
-   ================================================= */
-
+/* AJUSTE EXCLUSIVO DE LA PORTADA INICIAL */
 .cover {
   height:100vh;
   min-height:100vh;
@@ -1036,6 +1092,9 @@ footer {
 
 <body>
 
+<!-- NUEVO ESTALLIDO DE APERTURA -->
+<div class="opening-burst" id="openingBurst" aria-hidden="true"></div>
+
 <div class="floating-hearts" aria-hidden="true">
   <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
 </div>
@@ -1076,7 +1135,7 @@ footer {
 
     <div class="gold-line"></div>
 
-    <button class="open-btn" onclick="openInvitation()">
+    <button class="open-btn" onclick="openInvitation(event)">
       Abrir invitación ›
     </button>
 
@@ -1085,7 +1144,7 @@ footer {
 
 <main id="invitation">
 
-<!-- PORTADA FOTOGRÁFICA CON FLOR PEQUEÑA INFERIOR -->
+<!-- PORTADA FOTOGRÁFICA -->
 <section class="hero-photo">
   <p class="eyebrow">NUESTRA BODA</p>
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
@@ -1368,9 +1427,65 @@ footer {
 <audio id="musica" src="AudioCutter_TU AMOR ES UN SUEÑO  Tercer Cielo  Video en HD(2).mp3" loop></audio>
 
 <script>
-function openInvitation() {
+
+/* ESTALLIDO A PANTALLA COMPLETA AL ABRIR */
+function createOpeningBurst(button) {
+  const burst = document.getElementById('openingBurst');
+  const rect = button.getBoundingClientRect();
+
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+
+  burst.innerHTML = '';
+  burst.style.setProperty('--origin-x', originX + 'px');
+  burst.style.setProperty('--origin-y', originY + 'px');
+
+  const totalParticles = 64;
+  const maxDistance = Math.sqrt(
+    window.innerWidth * window.innerWidth +
+    window.innerHeight * window.innerHeight
+  ) * 0.72;
+
+  for (let i = 0; i < totalParticles; i++) {
+    const particle = document.createElement('span');
+    const angle = (Math.PI * 2 * i) / totalParticles;
+    const distance = maxDistance * (0.72 + (i % 5) * 0.07);
+
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+
+    particle.style.setProperty('--dx', dx + 'px');
+    particle.style.setProperty('--dy', dy + 'px');
+    particle.style.setProperty('--size', (5 + (i % 4) * 2) + 'px');
+    particle.style.setProperty('--delay', (i % 8) * 0.012 + 's');
+
+    burst.appendChild(particle);
+  }
+
+  burst.classList.remove('active');
+  void burst.offsetWidth;
+  burst.classList.add('active');
+
+  setTimeout(() => {
+    burst.classList.remove('active');
+    burst.innerHTML = '';
+  }, 1700);
+}
+
+/* ABRIR INVITACIÓN */
+let invitationOpened = false;
+
+function openInvitation(event) {
+  if (invitationOpened) return;
+  invitationOpened = true;
+
+  const button = event.currentTarget;
+
+  createOpeningBurst(button);
+
   document.getElementById('cover').style.display = 'none';
   document.getElementById('invitation').style.display = 'block';
+
   window.scrollTo(0, 0);
 
   const musica = document.getElementById('musica');
