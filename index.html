@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -598,7 +599,67 @@ p { color: var(--olive-light); }
 .time-box span { font-size:9px; letter-spacing:1px; color:var(--olive-light); }
 
 /* GALERÍA */
-.gallery { background:#ffffff; }
+.gallery {
+  background:#ffffff;
+  position:relative;
+}
+
+/* ESTALLIDO ROSA MELÓN AL APARECER LA GALERÍA */
+.gallery-burst {
+  position:absolute;
+  width:1px;
+  height:1px;
+  top:48%;
+  left:50%;
+  z-index:0;
+  pointer-events:none;
+}
+
+.gallery-burst span {
+  position:absolute;
+  top:0;
+  left:0;
+  display:block;
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background:var(--melon);
+  opacity:0;
+  box-shadow:0 0 9px rgba(233,154,141,.55);
+  transform:translate(0,0) scale(.2);
+}
+
+.gallery-burst span:nth-child(3n) {
+  background:var(--melon-light);
+  border-radius:2px;
+}
+
+.gallery-burst span:nth-child(4n) {
+  background:#f0b5aa;
+  width:calc(var(--size) * 1.35);
+  height:calc(var(--size) * 1.35);
+}
+
+.gallery.visible .gallery-burst span {
+  animation:melonBurst 1.45s cubic-bezier(.15,.65,.25,1) var(--delay) forwards;
+}
+
+@keyframes melonBurst {
+  0% {
+    opacity:0;
+    transform:translate(0,0) scale(.2) rotate(0deg);
+  }
+  12% {
+    opacity:1;
+  }
+  65% {
+    opacity:.9;
+  }
+  100% {
+    opacity:0;
+    transform:translate(var(--dx),var(--dy)) scale(1) rotate(180deg);
+  }
+}
 
 .photo-grid {
   max-width:950px;
@@ -1144,6 +1205,29 @@ footer {
 
 <!-- FOTOGRAFÍAS -->
 <section class="gallery">
+
+  <!-- PARTÍCULAS DEL ESTALLIDO ROSA MELÓN -->
+  <div class="gallery-burst" aria-hidden="true">
+    <span style="--dx:-145px;--dy:-115px;--delay:0s;--size:9px"></span>
+    <span style="--dx:-95px;--dy:-155px;--delay:.03s;--size:7px"></span>
+    <span style="--dx:-35px;--dy:-180px;--delay:.06s;--size:10px"></span>
+    <span style="--dx:45px;--dy:-165px;--delay:.02s;--size:8px"></span>
+    <span style="--dx:115px;--dy:-130px;--delay:.08s;--size:7px"></span>
+    <span style="--dx:165px;--dy:-65px;--delay:.04s;--size:10px"></span>
+    <span style="--dx:180px;--dy:15px;--delay:.07s;--size:8px"></span>
+    <span style="--dx:145px;--dy:95px;--delay:.01s;--size:7px"></span>
+    <span style="--dx:85px;--dy:145px;--delay:.09s;--size:9px"></span>
+    <span style="--dx:15px;--dy:175px;--delay:.05s;--size:8px"></span>
+    <span style="--dx:-65px;--dy:155px;--delay:.02s;--size:10px"></span>
+    <span style="--dx:-135px;--dy:105px;--delay:.08s;--size:7px"></span>
+    <span style="--dx:-175px;--dy:35px;--delay:.04s;--size:9px"></span>
+    <span style="--dx:-185px;--dy:-40px;--delay:.06s;--size:8px"></span>
+    <span style="--dx:65px;--dy:-90px;--delay:.1s;--size:6px"></span>
+    <span style="--dx:-75px;--dy:65px;--delay:.03s;--size:7px"></span>
+    <span style="--dx:105px;--dy:65px;--delay:.07s;--size:8px"></span>
+    <span style="--dx:-115px;--dy:-65px;--delay:.05s;--size:9px"></span>
+  </div>
+
   <p class="eyebrow">Nuestros recuerdos</p>
   <h2>Momentos especiales</h2>
   <div class="gold-line"></div>
