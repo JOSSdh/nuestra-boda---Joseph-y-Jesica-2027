@@ -13,7 +13,7 @@
   --olive-light: #87916f;
   --melon: #e99a8d;
   --melon-light: #f5d4ce;
-  --olive-pale: #e99a8d;
+  --olive-pale: #f5d4ce;
   --cream: #ffffff;
   --dark: #4f5b32;
 }
@@ -63,26 +63,26 @@ p { color: var(--olive-light); }
   margin: 22px auto;
 }
 
-/* FLORES DECORATIVAS ROSA MELÓN */
-.flower {
-  position: absolute;
-  color: var(--melon);
-  opacity: .85;
+/* FLORES CENTRALES PEQUEÑAS */
+.flower-divider {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 15px auto 22px;
+  min-height: 55px;
+}
+
+.flower-divider img {
+  display: block;
+  width: 125px;
+  height: 65px;
+  object-fit: contain;
+  margin: 0 auto;
   pointer-events: none;
-  z-index: 1;
-  animation: flowerFloat 5s ease-in-out infinite;
 }
 
-.flower.one { top:18px; left:15px; font-size:36px; }
-.flower.two { bottom:18px; right:18px; font-size:30px; animation-delay:1.5s; }
-.flower.three { top:25px; right:20px; font-size:22px; animation-delay:2s; }
-
-@keyframes flowerFloat {
-  0%,100% { transform:translateY(0) rotate(0deg); }
-  50% { transform:translateY(-9px) rotate(12deg); }
-}
-
-/* ANILLOS: SE CONSERVA EL DORADO */
+/* ANILLOS */
 .rings {
   display:flex;
   align-items:center;
@@ -122,7 +122,7 @@ p { color: var(--olive-light); }
   50% { transform:translateY(-4px); filter:brightness(1.2); }
 }
 
-/* CORAZONES FLOTANTES ROSA MELÓN */
+/* CORAZONES FLOTANTES */
 .floating-hearts {
   position:fixed;
   top:0;
@@ -175,7 +175,7 @@ p { color: var(--olive-light); }
   50% { text-shadow:0 0 15px #87916f; }
 }
 
-/* PORTADA DE INVITACIÓN */
+/* TARJETA INICIAL */
 .cover {
   min-height:100vh;
   padding:22px;
@@ -218,18 +218,6 @@ p { color: var(--olive-light); }
   z-index:2;
   overflow:hidden;
   animation:softAppear 1.4s ease both;
-}
-
-/* RAMO DE LA PORTADA */
-.bouquet-corner {
-  position:absolute;
-  top:5px;
-  right:5px;
-  width:175px;
-  height:175px;
-  object-fit:contain;
-  pointer-events:none;
-  z-index:5;
 }
 
 .cover .eyebrow {
@@ -343,40 +331,6 @@ p { color: var(--olive-light); }
   box-shadow:0 8px 20px #4f5b3255;
 }
 
-/* RAMOS FIJOS EN LA INVITACIÓN ABIERTA */
-.invitation-bouquet {
-  position:fixed;
-  width:145px;
-  height:145px;
-  object-fit:contain;
-  pointer-events:none;
-  z-index:1000;
-  opacity:0;
-  animation:bouquetAppear 1.8s ease forwards, bouquetFloat 6s ease-in-out 1.8s infinite;
-}
-
-.invitation-bouquet.top-right {
-  top:8px;
-  right:5px;
-}
-
-.invitation-bouquet.bottom-left {
-  bottom:8px;
-  left:5px;
-  width:190px;
-  height:190px;
-}
-
-@keyframes bouquetAppear {
-  from { opacity:0; }
-  to { opacity:.96; }
-}
-
-@keyframes bouquetFloat {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-7px); }
-}
-
 /* PORTADA FOTOGRÁFICA */
 .hero-photo {
   min-height:100vh;
@@ -410,11 +364,6 @@ p { color: var(--olive-light); }
 
 .hero-date { font-size:14px; letter-spacing:3px; line-height:1.9; color:white; }
 .hero-message { font-size:18px; color:white; margin-top:25px; }
-.hero-flower {
-  font-size:45px;
-  color:var(--melon);
-  animation:flowerFloat 4s ease-in-out infinite;
-}
 
 /* CONTENIDO */
 #invitation { display:none; }
@@ -529,7 +478,7 @@ p { color: var(--olive-light); }
   justify-content:center;
   gap:12px;
   flex-wrap:wrap;
-  margin-top:35px;
+  margin-top:25px;
 }
 
 .time-box {
@@ -724,40 +673,31 @@ footer {
   color:var(--olive-light);
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* CELULARES */
 @media(max-width:600px) {
   section { padding:60px 17px; }
+
   .photo-grid img { height:190px; }
   .photo-grid .large { height:270px; }
+
   .family-grid { grid-template-columns:1fr; }
+
   .cover-card { min-height:90vh; padding:45px 18px; }
+
   .rsvp-card { padding:28px 18px; }
 
-  .bouquet-corner {
-    width:145px;
-    height:145px;
-    top:5px;
-    right:5px;
+  .flower-divider {
+    min-height:45px;
+    margin:12px auto 18px;
   }
 
-  .invitation-bouquet {
+  .flower-divider img {
     width:105px;
-    height:105px;
-  }
-
-  .invitation-bouquet.top-right {
-    top:5px;
-    right:2px;
-  }
-
-  .invitation-bouquet.bottom-left {
-    bottom:5px;
-    left:2px;
-    width:138px;
-    height:138px;
+    height:52px;
   }
 
   .entry-names { font-size:clamp(60px,13vw,78px); }
+
   .envelope { height:190px; }
 }
 
@@ -777,16 +717,9 @@ footer {
   <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
 </div>
 
-<!-- ENTRADA -->
+<!-- TARJETA INICIAL: SIN FLORES -->
 <div class="cover" id="cover">
   <div class="cover-card">
-
-    <img
-      class="bouquet-corner"
-      src="imagenes/a_decorative_floral_corner_arrangement_on_a_transp(1).png"
-      alt=""
-      aria-hidden="true"
-    >
 
     <div class="gold-line"></div>
 
@@ -829,41 +762,26 @@ footer {
 
 <main id="invitation">
 
-<img
-  class="invitation-bouquet top-right"
-  src="imagenes/diseno8-superior-derecho(2)-1.png"
-  alt=""
-  aria-hidden="true"
->
-
-<img
-  class="invitation-bouquet bottom-left"
-  src="imagenes/diseno8-inferior-izquierdo(2).png"
-  alt=""
-  aria-hidden="true"
->
-
-<!-- PORTADA FOTOGRÁFICA -->
+<!-- PORTADA FOTOGRÁFICA: SIN FLORES -->
 <section class="hero-photo">
-  <div class="flower one">❀</div>
-  <div class="flower three">✿</div>
   <p class="eyebrow">NUESTRA BODA</p>
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
   <h1>Joseph<br><span class="hero-and">Y</span><br>Jesica</h1>
   <p class="hero-date">SÁBADO 06 DE FEBRERO DE 2027<br>10:30 A. M.</p>
   <p class="hero-message">Una celebración de fe, amor y gratitud</p>
-  <div class="hero-flower">❀</div>
-  <div class="flower two">❁</div>
 </section>
 
 <!-- BIENVENIDA -->
 <section class="intro">
-  <div class="flower one">❀</div>
-  <div class="flower two">✿</div>
   <p class="eyebrow">Un día especial</p>
   <h2>¡Nos casamos!</h2>
   <div class="script">Y queremos compartirlo contigo</div>
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
+
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
   <p class="bible">
     “Y cordón de tres dobleces no se rompe pronto”.
@@ -873,25 +791,31 @@ footer {
 
 <!-- NOMBRES -->
 <section class="names">
-  <div class="flower one">❀</div>
-  <div class="flower two">❁</div>
   <p class="eyebrow">Celebrando el amor</p>
   <div class="name-card">
     <div class="person"><span>El novio</span><h2>Joseph</h2></div>
     <div class="and">Y</div>
     <div class="person"><span>La novia</span><h2>Jesica</h2></div>
   </div>
+
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
+
   <p>Tenemos el honor de invitarte a celebrar nuestra unión matrimonial.</p>
 </section>
 
 <!-- FAMILIAS Y PADRINOS -->
 <section class="family">
-  <div class="flower one">❀</div>
-  <div class="flower two">✿</div>
   <p class="eyebrow">Con mucho cariño</p>
   <h2>Nuestras familias</h2>
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
 
   <div class="family-grid">
     <div class="family-box">
@@ -910,6 +834,10 @@ footer {
     Jorge Huamani Azurza<br>
     Janett Vargas Quintero
   </p>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
 
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
 
@@ -930,12 +858,14 @@ footer {
 
 <!-- FECHA Y CUENTA REGRESIVA -->
 <section class="date-section">
-  <div class="flower one">❀</div>
-  <div class="flower two">❁</div>
   <p class="eyebrow">Reserva esta fecha</p>
   <h2>Febrero</h2>
   <div class="date-number">06</div>
   <p class="date-detail">SÁBADO · 2027 · 10:30 A. M.</p>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
 
   <div class="countdown">
     <div class="time-box"><strong id="days">00</strong><span>DÍAS</span></div>
@@ -952,11 +882,13 @@ footer {
 
 <!-- FOTOGRAFÍAS -->
 <section class="gallery">
-  <div class="flower one">❀</div>
-  <div class="flower two">✿</div>
   <p class="eyebrow">Nuestros recuerdos</p>
   <h2>Momentos especiales</h2>
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
 
   <div class="photo-grid">
     <img class="large" src="imagenes/1797351522893.jpg" alt="Joseph y Jesica">
@@ -971,11 +903,13 @@ footer {
 
 <!-- LUGARES -->
 <section class="locations">
-  <div class="flower one">❀</div>
-  <div class="flower two">❁</div>
   <p class="eyebrow">Acompáñanos</p>
   <h2>¿Dónde será?</h2>
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
 
   <div class="location-card">
     <h3>Ceremonia religiosa</h3>
@@ -1002,12 +936,14 @@ footer {
 
 <!-- PROGRAMA -->
 <section class="program">
-  <div class="flower one">❀</div>
-  <div class="flower two">✿</div>
   <p class="eyebrow">Un día para recordar</p>
   <h2>Programa de nuestra celebración</h2>
   <div class="script">Compartiremos juntos</div>
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
 
   <div class="program-list">
     <div class="program-item"><div class="program-number">01</div><div><h3>Ceremonia religiosa</h3><p>10:30 a. m. · Daremos gracias a Dios por nuestra unión.</p></div></div>
@@ -1023,12 +959,15 @@ footer {
 
 <!-- CONFIRMACIÓN -->
 <section class="rsvp" id="confirmacion">
-  <div class="flower one">❀</div>
-  <div class="flower two">✿</div>
   <p class="eyebrow">Queremos contar contigo</p>
   <h2>Confirma tu asistencia</h2>
   <div class="script" style="font-size:36px;">Será una alegría compartir contigo</div>
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
+
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
 
   <div class="rsvp-card">
@@ -1059,13 +998,16 @@ footer {
 
 <!-- MENSAJE FINAL -->
 <section class="final">
-  <div class="flower one">❀</div>
-  <div class="flower two">❁</div>
   <p class="eyebrow">El amor es un regalo de Dios</p>
   <h2>¡Te esperamos!</h2>
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
   <div class="script">Joseph Y Jesica</div>
   <div class="gold-line"></div>
+
+  <div class="flower-divider">
+    <img src="imagenes/flor-centro.png" alt="Adorno floral">
+  </div>
+
   <p class="bible">
     “Mejores son dos que uno”.
     <small>ECLESIASTÉS 4:9 · RVR1960</small>
