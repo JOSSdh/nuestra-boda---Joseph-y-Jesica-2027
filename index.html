@@ -407,38 +407,39 @@ p { color: var(--olive-light); }
   box-shadow:0 8px 20px #4f5b3255;
 }
 
-/* PORTADA FOTOGRÁFICA CON FLOR GRANDE COLOR MELÓN */
+/* PORTADA FOTOGRÁFICA */
 .hero-photo {
   min-height:100vh;
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  padding:35px 20px;
+  padding:35px 20px 105px;
   color:white;
   background:
     linear-gradient(rgba(35,28,18,.40),rgba(35,28,18,.48)),
     url('imagenes/1797351522893.jpg') center center / cover no-repeat;
 }
 
-/* FLOR GRANDE CENTRAL */
+/* FLOR PEQUEÑA ROSA MELÓN EN EL CENTRO INFERIOR */
 .hero-photo::after {
-  content:"✿";
+  content:"❀";
   position:absolute;
-  top:50%;
   left:50%;
-  transform:translate(-50%,-50%);
+  bottom:32px;
+  top:auto;
+  transform:translateX(-50%);
   font-family:serif;
-  font-size:clamp(220px,45vw,390px);
+  font-size:58px;
   line-height:1;
-  color:var(--melon);
-  opacity:.27;
+  color:#e99a8d;
+  opacity:.98;
   pointer-events:none;
-  z-index:0;
-  text-shadow:0 0 25px rgba(245,212,206,.35);
+  z-index:2;
+  text-shadow:0 0 8px rgba(233,154,141,.35);
 }
 
-/* TEXTO Y ELEMENTOS SOBRE LA FLOR */
+/* TEXTO SOBRE LA FOTOGRAFÍA */
 .hero-photo > * {
   position:relative;
   z-index:1;
@@ -787,9 +788,10 @@ footer {
       -72vw 75px 0 rgba(233,154,141,.45);
   }
 
+  /* FLOR ROSA MELÓN PEQUEÑA EN LA PARTE INFERIOR */
   .hero-photo::after {
-    font-size:clamp(210px,65vw,300px);
-    opacity:.25;
+    font-size:48px;
+    bottom:25px;
   }
 
   .cover-card::before {
@@ -881,7 +883,7 @@ footer {
 
 <main id="invitation">
 
-<!-- PORTADA FOTOGRÁFICA CON FLOR CENTRAL -->
+<!-- PORTADA FOTOGRÁFICA CON FLOR PEQUEÑA INFERIOR -->
 <section class="hero-photo">
   <p class="eyebrow">NUESTRA BODA</p>
   <div class="rings"><div class="ring"></div><div class="ring"></div></div>
